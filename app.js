@@ -34,7 +34,7 @@ app.use(compression());
 app.use(cookieParser(process.env.JWT_SECRET_KEY));
 app.use(cors());
 app.options('*', cors());
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json());
 
 app.use(express.static('./public'));
 
@@ -59,6 +59,10 @@ app.use(`${apiVersion}/year-groups`, yearGroupRouter);
 app.use(`${apiVersion}/exams`, examRouter);
 app.use(`${apiVersion}/questions`, questionRouter);
 app.use(`${apiVersion}/exam-results`, examResultsRouter);
+
+app.get("/check", (req, res) => {
+  res.send("Server is working");
+});
 
 app.all('*', (req, _, next) => {
   const err = new Error(`Can't Find ${req.originalUrl}`);

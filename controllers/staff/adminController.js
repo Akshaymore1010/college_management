@@ -38,8 +38,11 @@ exports.signupAdmin = asyncHandler(async (req, res, next) => {
   newAdmin.password = undefined
 
   sendTokenResponse(res, newAdmin, 201);
-})
-
+  // return res.status(201).json({
+  //   status: "success",
+  //   user: newAdmin
+  // });
+});
 
 //LOGIN ADMIN
 exports.loginAdmin = asyncHandler(async (req, res, next) => {
